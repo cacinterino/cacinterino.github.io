@@ -1,38 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import AboutClient from '../components/sections/AboutClient.tsx';
 ---
 
-<Layout title="About — Carl Interino" description="Learn more about Carl Interino, developer and designer.">
-  <section class="reveal section">
-    <div class="container">
-      <div style="max-width: 700px; margin: 0 auto var(--space-16); text-align: center;">
-        <h2 class="section-title" style="text-align: center;">About me</h2>
-        <span class="section-divider" style="margin: 0 auto var(--space-6);"></span>
-        <p style="font-size: 1.125rem; color: var(--color-text-secondary); line-height: 1.8; margin-bottom: var(--space-8);">
-          I'm a <strong>developer and designer</strong> passionate about creating websites and applications that are not only functional, but delightful to use. I care deeply about <strong>accessibility</strong>, <strong>performance</strong>, and <strong>clean code</strong>.
-        </p>
-        <p style="font-size: 1.125rem; color: var(--color-text-secondary); line-height: 1.8; margin-bottom: var(--space-8);">
-          When I'm not coding, you'll find me exploring new design tools, reading about architecture, or brewing way too much coffee.
-        </p>
-        <p style="color: var(--color-text-secondary);">
-          📍 Based in <span class="highlight">Your City, Country</span> · Open to relocation and remote work
-        </p>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4);">
-        <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); text-align: center; box-shadow: var(--shadow-sm);">
-          <div style="font-size: 2.5rem; font-weight: 700; color: var(--color-primary);">3+</div>
-          <div style="color: var(--color-text-muted); font-size: 0.875rem; margin-top: var(--space-2);">Years experience</div>
-        </div>
-        <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); text-align: center; box-shadow: var(--shadow-sm);">
-          <div style="font-size: 2.5rem; font-weight: 700; color: var(--color-primary);">15+</div>
-          <div style="color: var(--color-text-muted); font-size: 0.875rem; margin-top: var(--space-2);">Projects shipped</div>
-        </div>
-        <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); text-align: center; box-shadow: var(--shadow-sm);">
-          <div style="font-size: 2.5rem; font-weight: 700; color: var(--color-primary);">2</div>
-          <div style="color: var(--color-text-muted); font-size: 0.875rem; margin-top: var(--space-2);">Hackathon wins</div>
-        </div>
-      </div>
-    </div>
-  </section>
+<Layout title="About — Carl Andre Interino" description="About Carl Andre Interino, full stack developer based in Quezon City, Philippines.">
+  <AboutClient />
 </Layout>

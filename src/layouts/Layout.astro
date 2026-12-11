@@ -1,13 +1,14 @@
 ---
 import '../styles/globals.css';
 import Nav from '../components/nav/Nav.astro';
+import SideNav from '../components/nav/SideNav.tsx';
 
 export interface Props {
   title?: string;
   description?: string;
 }
 
-const { title = 'Carl Interino — Portfolio', description = 'Developer & designer building thoughtful digital experiences.' } = Astro.props;
+const { title = 'Carl Andre Interino — Portfolio', description = 'Developer & designer building thoughtful digital experiences.' } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -21,25 +22,29 @@ const { title = 'Carl Interino — Portfolio', description = 'Developer & design
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
-  <body>
+  <body class="antialiased">
     <a class="skip-link" href="#content">Skip to content</a>
 
     <div id="page-wipe" class="page-wipe"></div>
 
-    <Nav />
+    {/* Desktop side nav (SS5) — fixed rail on the left */}
+    <SideNav className="hidden lg:block" />
 
-    <main id="content">
+    {/* Mobile top navigation */}
+    <Nav className="lg:hidden" />
+
+    <main id="content" class="lg:pl-80">
       <slot />
     </main>
 
     <footer class="footer">
-      <div class="container">
+      <div class="container lg:pl-0">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-4);">
           <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.5rem; color:var(--color-text-primary);">
             CI<span style="color:var(--color-primary);">.</span>
           </div>
           <p style="color:var(--color-text-muted); font-size:0.875rem; margin:0;">
-            &copy; <span id="year"></span> Carl Interino. Built with &#10084;&#65039; and deployed on GitHub Pages.
+            &copy; <span id="year"></span> Carl Andre Interino. Built with &#10084;&#65039; and deployed on GitHub Pages.
           </p>
         </div>
       </div>
@@ -59,8 +64,10 @@ const { title = 'Carl Interino — Portfolio', description = 'Developer & design
         }
 
         // Year in footer
-        document.getElementById('year')?.textContent?.replace?.(new Date().getFullYear()) ||
-        (document.getElementById('year').textContent = new Date().getFullYear());
+        const yearEl = document.getElementById('year');
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
 
         // Scroll reveal
         const observer = new IntersectionObserver(
