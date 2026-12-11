@@ -51,26 +51,30 @@ const projects = [
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8);">
-        {projects.map((project) => `
+        {projects.map((project) => (
           <article class="reveal project-card reveal-delay-1" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-sm); transition: all var(--transition-base);">
             <div style="height: 160px; background: var(--color-surface-alt); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-4); color: var(--color-text-muted); font-size: 0.875rem;">
               [Project Image]
             </div>
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-2);">
-              <span style="font-size: 0.75rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em;">${project.year}</span>
-              <span style="font-size: 0.75rem; font-weight: 500; color: var(--color-primary);">${project.type}</span>
+              <span style="font-size: 0.75rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em;">{project.year}</span>
+              <span style="font-size: 0.75rem; font-weight: 500; color: var(--color-primary);">{project.type}</span>
             </div>
-            <h3 style="font-size: 1.25rem; margin: 0 0 var(--space-3) 0; color: var(--color-text-primary);">${project.title}</h3>
-            <p style="color: var(--color-text-secondary); font-size: 0.95rem; margin: 0 0 var(--space-4) 0; line-height: 1.6;">${project.description}</p>
+            <h3 style="font-size: 1.25rem; margin: 0 0 var(--space-3) 0; color: var(--color-text-primary);">{project.title}</h3>
+            <p style="color: var(--color-text-secondary); font-size: 0.95rem; margin: 0 0 var(--space-4) 0; line-height: 1.6;">{project.description}</p>
             <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
-              ${project.tags.map(tag => `<span style="display: inline-block; padding: 4px 10px; background: var(--color-primary-glow); color: var(--color-primary); border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 500;">${tag}</span>`).join('')}
+              {project.tags.map((tag) => (
+                <span style="display: inline-block; padding: 4px 10px; background: var(--color-primary-glow); color: var(--color-primary); border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 500;">
+                  {tag}
+                </span>
+              ))}
             </div>
             <div style="display: flex; gap: var(--space-3);">
-              <a href="${project.demo}" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: 0.875rem;">Live demo</a>
-              <a href="${project.github}" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: 0.875rem;">GitHub</a>
+              <a href={project.demo} class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: 0.875rem;">Live demo</a>
+              <a href={project.github} class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: 0.875rem;">GitHub</a>
             </div>
           </article>
-        `)}
+        ))}
       </div>
     </div>
   </section>
