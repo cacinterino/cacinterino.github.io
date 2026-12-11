@@ -2,37 +2,49 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Skills — Carl Interino" description="Skills and tools Carl Interino works with.">
+<Layout title="Skills — Carl Andre Interino" description="Skills and tools Carl Andre Interino works with.">
   <section class="reveal section">
     <div class="container">
       <div style="max-width: 700px; margin: 0 auto var(--space-16); text-align: center;">
         <h2 class="section-title" style="text-align: center;">Skills &amp; tools</h2>
         <span class="section-divider" style="margin: 0 auto var(--space-6);"></span>
+        <p class="section-description" style="text-align: center;">
+          A breakdown of what I work with — and the taste I bring to how I use it.
+        </p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-8);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8);">
         <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-sm);">
           <h3 style="font-size: 1.25rem; margin-bottom: var(--space-4); color: var(--color-text-primary);">Frontend</h3>
           <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
-            {['React', 'TypeScript', 'Tailwind CSS', 'Astro', 'Framer Motion', 'HTML5', 'CSS3', 'JavaScript', 'Next.js'].map(tag => `
+            {['TypeScript', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS', 'HTML5', 'CSS3', 'Astro', 'Framer Motion'].map(tag => `
               <span style="display: inline-block; padding: 6px 12px; background: var(--color-surface-alt); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 0.875rem; color: var(--color-text-secondary);">${tag}</span>
             `)}
           </div>
         </div>
 
         <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-sm);">
-          <h3 style="font-size: 1.25rem; margin-bottom: var(--space-4); color: var(--color-text-primary);">Backend &amp; data</h3>
+          <h3 style="font-size: 1.25rem; margin-bottom: var(--space-4); color: var(--color-text-primary);">Backend &amp; databases</h3>
           <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
-            {['Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'Firebase', 'REST APIs', 'GraphQL'].map(tag => `
+            {['Laravel', 'PHP', 'Node.js', 'Express.js', 'REST APIs', 'JWT authentication', 'MySQL', 'MongoDB', 'Firebase'].map(tag => `
               <span style="display: inline-block; padding: 6px 12px; background: var(--color-surface-alt); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 0.875rem; color: var(--color-text-secondary);">${tag}</span>
             `)}
           </div>
         </div>
 
         <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-sm);">
-          <h3 style="font-size: 1.25rem; margin-bottom: var(--space-4); color: var(--color-text-primary);">Tools &amp; design</h3>
+          <h3 style="font-size: 1.25rem; margin-bottom: var(--space-4); color: var(--color-text-primary);">DevOps &amp; tools</h3>
           <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
-            {['Git', 'GitHub', 'Figma', 'Vercel', 'Netlify', 'Docker', 'CI/CD'].map(tag => `
+            {['Docker', 'Nginx', 'GitHub Actions', 'CI/CD', 'Git', 'Bitbucket', 'Postman', 'n8n'].map(tag => `
+              <span style="display: inline-block; padding: 6px 12px; background: var(--color-surface-alt); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 0.875rem; color: var(--color-text-secondary);">${tag}</span>
+            `)}
+          </div>
+        </div>
+
+        <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-sm);">
+          <h3 style="font-size: 1.25rem; margin-bottom: var(--space-4); color: var(--color-text-primary);">AI-assisted development</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
+            {['Claude Code', 'GitHub Copilot', 'Cursor'].map(tag => `
               <span style="display: inline-block; padding: 6px 12px; background: var(--color-surface-alt); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 0.875rem; color: var(--color-text-secondary);">${tag}</span>
             `)}
           </div>
