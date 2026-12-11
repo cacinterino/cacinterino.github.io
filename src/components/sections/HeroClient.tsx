@@ -1,6 +1,44 @@
 import { motion } from 'framer-motion';
+import { useState } from 'react';
 
 export default function HeroClient() {
+  const name = 'Carl Andre Interino';
+  const letters = name.split('');
+  const [swapped, setSwapped] = useState(false);
+
+  const handleMouseEnter = () => setSwapped(true);
+  const handleMouseLeave = () => setSwapped(false);
+
+  // Render the name letter-by-letter so the first & last letters can swap
+  // positions on hover via Framer Motion layoutId cross-animation.
+  const nameLetters = letters.map((letter, i) => {
+    let displayLetter = letter;
+    let layoutId = String(i);
+
+    if (swapped) {
+      if (i === 0) {
+        displayLetter = letters[letters.length - 1];
+        layoutId = 'last';
+      } else if (i === letters.length - 1) {
+        displayLetter = letters[0];
+        layoutId = 'first';
+      }
+    }
+
+    return (
+      <motion.span
+        key={i}
+        aria-hidden={true}
+        layout
+        layoutId={layoutId}
+        style={{ display: 'inline-block' }}
+        transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+      >
+        {displayLetter}
+      </motion.span>
+    );
+  });
+
   return (
     <section className="relative min-h-screen flex flex-col justify-center pt-20" id="hero">
       {/* Decorative background blobs */}
@@ -32,14 +70,22 @@ export default function HeroClient() {
           Available for freelance &amp; full-time opportunities
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-5xl md:text-7xl font-bold leading-tight text-text-primary mb-6"
+        {/* Name with SS1 letter-swap on hover */}
+        <motion.div
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          className="mb-6"
         >
-          Hi, I&apos;m <span className="relative">Carl Interino.</span>
-        </motion.h1>
+          <motion.h1
+            aria-label={`Hi, I'm ${name}`}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-5xl sm:text-6xl md:text-7xl font-bold leading-none text-text-primary mb-6"
+          >
+            Hi, I&apos;m{nameLetters}
+          </motion.h1>
+        </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 30 }}
@@ -69,15 +115,15 @@ export default function HeroClient() {
             Say hello
           </a>
         </motion.div>
-      </div>
 
-      {/* Decorative underline accent */}
-      <motion.div
-        initial={{ width: 0 }}
-        animate={{ width: 120 }}
-        transition={{ duration: 0.8, delay: 0.5 }}
-        className="absolute bottom-20 left-1/2 -translate-x-1/2 w-0 h-1 bg-primary rounded-full"
-      />
+        {/* Decorative underline accent */}
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: 120 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="absolute bottom-20 left-1/2 -translate-x-1/2 w-0 h-1 bg-primary rounded-full"
+        />
+      </div>
     </section>
   );
 }
