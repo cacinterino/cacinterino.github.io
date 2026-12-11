@@ -1,14 +1,19 @@
 ---
 import '../styles/globals.css';
-import Nav from '../components/nav/Nav.astro';
-import SideNav from '../components/nav/SideNav.tsx';
+import TopNav from '../components/nav/TopNav.astro';
+import { ViewTransitions } from 'astro:transitions';
 
 export interface Props {
   title?: string;
   description?: string;
+  footer?: boolean;
 }
 
-const { title = 'Carl Andre Interino — Portfolio', description = 'Developer & designer building thoughtful digital experiences.' } = Astro.props;
+const {
+  title = 'Carl Andre Interino — Portfolio',
+  description = 'Full stack developer building real-time systems and booking platforms.',
+  footer = true,
+} = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -21,69 +26,46 @@ const { title = 'Carl Andre Interino — Portfolio', description = 'Developer & 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <ViewTransitions />
   </head>
   <body class="antialiased">
     <a class="skip-link" href="#content">Skip to content</a>
 
     <div id="page-wipe" class="page-wipe"></div>
+    <div id="scroll-progress" class="scroll-progress" style="transform: scaleX(0);"></div>
 
-    {/* Desktop side nav (SS5) — fixed rail on the left */}
-    <SideNav className="hidden lg:block" />
+    <TopNav />
 
-    {/* Mobile top navigation */}
-    <Nav className="lg:hidden" />
-
-    <main id="content" class="lg:pl-80">
+    <main id="content">
       <slot />
     </main>
 
-    <footer class="footer">
-      <div class="container lg:pl-0">
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-4);">
-          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.5rem; color:var(--color-text-primary);">
-            CI<span style="color:var(--color-primary);">.</span>
+    {footer && (
+      <footer class="footer">
+        <div class="container">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-4);">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.25rem; color:var(--color-text-primary);">
+              CI<span style="color:var(--color-accent);">.</span>
+            </div>
+            <p style="color:var(--color-text-muted); font-size:0.875rem; margin:0;">
+              &copy; <span id="year"></span> Carl Andre Interino. Built with &#10084;&#65039; and deployed on GitHub Pages.
+            </p>
           </div>
-          <p style="color:var(--color-text-muted); font-size:0.875rem; margin:0;">
-            &copy; <span id="year"></span> Carl Andre Interino. Built with &#10084;&#65039; and deployed on GitHub Pages.
-          </p>
         </div>
-      </div>
-    </footer>
+      </footer>
+    )}
 
     <script>
-      // Page load wipe animation
+      // One-time welcome curtain — fires only on a true hard page load,
+      // since Astro's view transitions don't re-fire DOMContentLoaded.
       document.addEventListener('DOMContentLoaded', () => {
         const wipe = document.getElementById('page-wipe');
         if (wipe) {
-          setTimeout(() => {
-            wipe.classList.add('wipe-away');
-          }, 100);
-          setTimeout(() => {
-            wipe.style.display = 'none';
-          }, 750);
+          setTimeout(() => wipe.classList.add('wipe-away'), 100);
+          setTimeout(() => (wipe.style.display = 'none'), 750);
         }
-
-        // Year in footer
-        const yearEl = document.getElementById('year');
-        if (yearEl) {
-          yearEl.textContent = new Date().getFullYear();
-        }
-
-        // Scroll reveal
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
-        );
-
-        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
       });
     </script>
+    <script src="../scripts/interactions.ts"></script>
   </body>
 </html>

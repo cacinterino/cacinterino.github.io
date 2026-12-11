@@ -3,21 +3,23 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Resume — Carl Andre Interino" description="Download Carl Andre Interino's resume.">
-  <section class="reveal section">
+  <section class="reveal section" style="display: flex; align-items: center; min-height: 80vh;">
     <div class="container">
-      <div style="max-width: 600px; margin: 0 auto; text-align: center;">
-        <h2 class="section-title" style="text-align: center;">Resume</h2>
-        <span class="section-divider" style="margin: 0 auto var(--space-6);"></span>
-        <p style="color: var(--color-text-secondary); font-size: 1.125rem; margin-bottom: var(--space-8); line-height: 1.7;">
-          Want the full details? Download my resume with work history, education, and certifications.
+      <div style="max-width: 560px; margin: 0 auto; text-align: center;">
+        <div class="section-eyebrow" style="justify-content: center;">
+          <span style="font-family: 'JetBrains Mono', monospace;">06</span> Resume
+        </div>
+        <h2 class="section-title" style="text-align: center;">Download my resume</h2>
+        <p style="color: var(--color-text-secondary); font-size: 1.125rem; margin: var(--space-4) 0 var(--space-8); line-height: 1.7;">
+          Full work history, education, and certifications as a PDF.
         </p>
 
-        <a href="/assets/carl-interino-cv.pdf" class="btn btn-primary" download style="margin-bottom: var(--space-4);">
+        <a href="/assets/carl-interino-cv.pdf" class="btn btn-primary" download style="margin-bottom: var(--space-6);">
           Download PDF <span class="arrow">↓</span>
         </a>
 
         <p style="color: var(--color-text-muted); font-size: 0.875rem;">
-          CV: Full Stack Developer | Laravel, Next.js, TypeScript · Dotty Solutions Inc. · AMA University (Magna Cum Laude)
+          Full Stack Developer · Laravel, Next.js, TypeScript · Dotty Solutions Inc. · AMA University (Magna Cum Laude)
         </p>
       </div>
     </div>
