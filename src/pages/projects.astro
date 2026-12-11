@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const projects = [
+  {
+    title: 'Appointment Booking System',
+    type: 'Full-stack Web App',
+    year: '2024',
+    description: 'A real-time appointment booking platform for service providers. Features calendar integration, automated confirmations, and a provider dashboard. Built with React, Tailwind, Node.js, and PostgreSQL.',
+    tags: ['React', 'TypeScript', 'Tailwind', 'Node.js', 'PostgreSQL'],
+    demo: '#',
+    github: '#',
+  },
+  {
+    title: 'Vitrine Store',
+    type: 'E-commerce',
+    year: '2024',
+    description: 'A modern storefront for a boutique clothing brand with cart functionality, Stripe checkout, and responsive product galleries.',
+    tags: ['Next.js', 'Stripe', 'Tailwind'],
+    demo: '#',
+    github: '#',
+  },
+  {
+    title: 'TaskFlow Pro',
+    type: 'Web Application',
+    year: '2024',
+    description: 'A collaborative task management app with real-time updates, drag-and-drop boards, and team workspaces.',
+    tags: ['React', 'TypeScript', 'Tailwind', 'Node.js'],
+    demo: '#',
+    github: '#',
+  },
+  {
+    title: 'Pocket Finances',
+    type: 'Mobile App',
+    year: '2023',
+    description: 'Personal finance tracker with budget categories, expense charts, and monthly reports.',
+    tags: ['React Native', 'Firebase', 'Figma'],
+    demo: '#',
+    github: '#',
+  },
+];
+---
+
+<Layout title="Projects — Carl Interino" description="A selection of projects Carl Interino has built.">
+  <section class="reveal section bg-alt" style="--bg-alt: var(--color-surface-alt);">
+    <div class="container">
+      <div style="max-width: 700px; margin: 0 auto var(--space-16); text-align: center;">
+        <h2 class="section-title" style="text-align: center;">Featured projects</h2>
+        <span class="section-divider" style="margin: 0 auto var(--space-4);"></span>
+        <p class="section-description" style="text-align: center;">A selection of things I've built.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8);">
+        {projects.map((project) => `
+          <article class="reveal project-card reveal-delay-1" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-sm); transition: all var(--transition-base);">
+            <div style="height: 160px; background: var(--color-surface-alt); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-4); color: var(--color-text-muted); font-size: 0.875rem;">
+              [Project Image]
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-2);">
+              <span style="font-size: 0.75rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em;">${project.year}</span>
+              <span style="font-size: 0.75rem; font-weight: 500; color: var(--color-primary);">${project.type}</span>
+            </div>
+            <h3 style="font-size: 1.25rem; margin: 0 0 var(--space-3) 0; color: var(--color-text-primary);">${project.title}</h3>
+            <p style="color: var(--color-text-secondary); font-size: 0.95rem; margin: 0 0 var(--space-4) 0; line-height: 1.6;">${project.description}</p>
+            <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
+              ${project.tags.map(tag => `<span style="display: inline-block; padding: 4px 10px; background: var(--color-primary-glow); color: var(--color-primary); border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 500;">${tag}</span>`).join('')}
+            </div>
+            <div style="display: flex; gap: var(--space-3);">
+              <a href="${project.demo}" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: 0.875rem;">Live demo</a>
+              <a href="${project.github}" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: 0.875rem;">GitHub</a>
+            </div>
+          </article>
+        `)}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary-glow);
+  }
+
+  .bg-alt {
+    background: var(--color-surface-alt);
+  }
+</style>
