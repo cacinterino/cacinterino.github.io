@@ -1,115 +1,133 @@
 import { motion } from 'framer-motion';
+import GithubStats from './GithubStats';
+import CountUp from '../ui/CountUp';
+import { EDUCATION, SITE } from '../../data/content';
+import { staggerContainer, staggerItem } from '../../lib/motion';
+
+const STATS: { label: string; countTo?: number; suffix?: string; text?: string }[] = [
+  { label: 'Years pro experience', countTo: 1, suffix: '+' },
+  { label: 'Daily users served', countTo: 50, suffix: '+' },
+  { label: 'Graduated', text: 'Magna Cum Laude' },
+];
 
 export default function AboutClient() {
-  const stats = [
-    { label: 'Years experience', value: '1+' },
-    { label: 'Daily users served', value: '50+' },
-    { label: 'Graduated', value: 'Magna cum laude' },
-  ];
-
   return (
-    <section
-      id="about"
-      className="reveal section min-h-[70vh] flex flex-col lg:flex-row items-center"
-    >
-      {/* Left: CV content */}
-      <div className="lg:w-1/2 px-4 mb-12 lg:mb-0 order-2 lg:order-1">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-8"
-        >
-          <h2 className="section-title">About me</h2>
-          <span className="section-divider mb-6"></span>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-text-secondary leading-relaxed mb-10 max-w-xl"
-        >
-          <p className="mb-6 text-lg">
-            I'm a{' '}
-            <span className="font-semibold text-text-primary">
-              full stack developer
-            </span>{' '}
-            based in Quezon City, Philippines, with 1 year of professional
-            experience building internal systems, REST APIs, and inventory apps
-            that replace paper-based workflows for 50+ daily users.
-          </p>
-          <p className="mb-6 text-lg">
-            I led development of a real-time Resource Management System
-            (Next.js, TypeScript, Firebase, JWT) and built n8n workflows that
-            post staff status to Slack plus an in-Slack AI chatbot. I'm a{' '}
-            <span className="font-semibold text-text-primary">
-              Magna cum laude
-            </span>{' '}
-            Computer Science graduate from AMA University.
-          </p>
-          <p className="text-lg">
-            <span className="font-semibold text-text-primary">
-              📍 Quezon City, Philippines
-            </span>{' · '}
-            Open to relocation and remote work
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-wrap gap-4"
-        >
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="bg-surface border border-border rounded-lg p-4 text-center shadow-sm min-w-[140px]"
+    <section id="about" className="reveal section">
+      <div className="container">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+          <div className="lg:col-span-3">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6 }}
+              className="section-eyebrow"
             >
-              <div className="text-2xl font-bold text-primary">{stat.value}</div>
-              <div className="text-text-muted text-sm uppercase tracking-widest">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </motion.div>
-      </div>
+              <span className="font-mono">01</span> About
+            </motion.div>
 
-      {/* Right: floating photo (SS2) — click bottom to go to next page */}
-      <div className="lg:w-1/2 px-4 order-1 lg:order-2 flex justify-center">
-        <motion.div
-          animate={{ y: [0, -18, 0] }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          className="relative group max-w-xs"
-        >
-          {/* Photo placeholder — drop real photo at public/assets/photos/carl.jpg */}
-          <div className="relative rounded-xl overflow-hidden border border-border bg-surface shadow-lg">
-            <div
-              className="h-80 bg-gradient-to-br from-primary/15 to-accent/15 relative"
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.05 }}
+              className="text-3xl md:text-4xl font-extrabold mb-6"
             >
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-5xl font-bold text-primary">CI</span>
-              </div>
-              {/* Bottom click strip → next page */}
-              <a
-                href="/projects"
-                className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-t-lg rounded-bl-lg rounded-br-lg text-sm font-semibold uppercase tracking-wider transition-all hover:bg-primary-hover"
-                aria-label="View my work"
-              >
-                View work
-                <span className="text-xs">→</span>
-              </a>
-            </div>
+              A developer who ships.
+            </motion.h2>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-text-secondary leading-relaxed space-y-4 max-w-xl"
+            >
+              <p>
+                I&apos;m a <strong className="text-text-primary">full stack developer</strong>{' '}
+                based in {SITE.location}, building internal systems, REST APIs, and
+                booking platforms that replace manual, paper-based workflows with
+                real-time software used by real staff every day.
+              </p>
+              <p>
+                At Dotty Solutions Inc. I led a real-time resource management system
+                syncing staff status across teams, shipped an inventory app now used
+                by 50+ daily users, and wired up n8n automation and an in-Slack AI
+                chatbot. On the side, I built{' '}
+                <strong className="text-text-primary">Booked.</strong> — a full
+                appointment-booking platform — solo, end to end.
+              </p>
+              <p>
+                I&apos;m a <strong className="text-text-primary">Magna Cum Laude</strong>{' '}
+                Computer Science graduate from {EDUCATION.school}.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="flex flex-wrap gap-4 mt-8"
+            >
+              {STATS.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="glass-card glass-card--hover px-5 py-4 text-center min-w-[140px]"
+                >
+                  <div className="text-xl font-extrabold text-accent font-mono">
+                    {stat.countTo !== undefined ? (
+                      <CountUp to={stat.countTo} suffix={stat.suffix} />
+                    ) : (
+                      stat.text
+                    )}
+                  </div>
+                  <div className="text-text-muted text-[11px] uppercase tracking-widest mt-1">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
           </div>
-          <p className="mt-4 text-center text-text-muted text-sm">
-            Float → click bottom to see my work
-          </p>
-        </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:col-span-2 flex flex-col gap-5"
+          >
+            <div className="glass-card p-6">
+              <h3 className="text-sm font-bold uppercase tracking-widest text-text-muted mb-4">
+                Education
+              </h3>
+              <p className="text-text-primary font-semibold">{EDUCATION.degree}</p>
+              <p className="text-text-secondary text-sm mt-1">
+                {EDUCATION.school} · {EDUCATION.period}
+              </p>
+              <motion.ul
+                className="mt-4 space-y-1.5"
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.6 }}
+              >
+                {EDUCATION.notes.map((note) => (
+                  <motion.li
+                    key={note}
+                    variants={staggerItem}
+                    className="text-xs text-text-muted flex gap-2"
+                  >
+                    <span className="text-accent">·</span>
+                    {note}
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </div>
+
+            <GithubStats />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

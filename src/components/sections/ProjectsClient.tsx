@@ -64,6 +64,7 @@ const CENTERPIECE = {
 
 const OTHER_PROJECTS = [
   {
+    slug: 'resource-management',
     title: 'Resource Management System',
     type: 'Internal system · Real-time',
     year: '2025',
@@ -72,6 +73,7 @@ const OTHER_PROJECTS = [
     tags: ['Next.js', 'TypeScript', 'Firebase', 'JWT'],
   },
   {
+    slug: 'inventory',
     title: 'Inventory Management Web App',
     type: 'Internal system · Laravel',
     year: '2025',
@@ -80,6 +82,7 @@ const OTHER_PROJECTS = [
     tags: ['Laravel', 'Tailwind', 'Alpine.js', 'Docker', 'WordPress'],
   },
   {
+    slug: 'project-management',
     title: 'Project Management System',
     type: 'Backend · Internship',
     year: '2025',
@@ -153,10 +156,11 @@ export default function ProjectsClient() {
 
         {/* ===== CENTERPIECE CASE STUDY ===== */}
         <motion.div
+          id="booked"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mb-16"
+          className="mb-16 scroll-mt-24"
         >
           {/* Ticket card — rotate-1 at rest, straighten + lift on hover (Booked. signature) */}
           <motion.div
@@ -324,10 +328,11 @@ export default function ProjectsClient() {
           {OTHER_PROJECTS.map((project) => (
             <motion.div
               key={project.title}
+              id={project.slug}
               style={{ rotate: -1 }}
               whileHover={{ rotate: 0, y: -8 }}
               transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-              className="reveal relative rounded-xl border border-border bg-surface shadow-sm overflow-hidden flex flex-col"
+              className="reveal relative rounded-xl border border-border bg-surface shadow-sm overflow-hidden flex flex-col scroll-mt-24"
             >
               <div className="h-40 bg-surface-alt flex items-center justify-center text-text-muted text-sm">
                 [{project.title}]

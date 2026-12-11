@@ -1,0 +1,181 @@
+---
+import { SITE } from '../../data/content';
+---
+
+<header class="topnav" id="topnav" aria-label="Primary" transition:persist>
+  <div class="topnav-inner container">
+    <a href="/#top" class="topnav-brand">
+      CI<span class="dot">.</span>
+    </a>
+
+    <button class="topnav-toggle" aria-expanded="false" aria-controls="topnav-menu" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="topnav-menu" id="topnav-menu" aria-label="Site sections">
+      <a href="/#about" class="topnav-link">About</a>
+      <a href="/#experience" class="topnav-link">Experience</a>
+      <a href="/#work" class="topnav-link">Work</a>
+      <a href="/#contact" class="topnav-link">Contact</a>
+      <a href={SITE.resumeHref} class="topnav-cta" download>Resume</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    padding: 1rem 0;
+    transition: background var(--transition-base), border-color var(--transition-base), backdrop-filter var(--transition-base);
+    border-bottom: 1px solid transparent;
+  }
+
+  .topnav.scrolled {
+    background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom-color: var(--color-glass-border);
+  }
+
+  .topnav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .topnav-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--color-text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .topnav-brand .dot {
+    color: var(--color-accent);
+  }
+
+  .topnav-menu {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .topnav-link {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+
+  .topnav-link:hover {
+    color: var(--color-text-primary);
+  }
+
+  .topnav-link.active {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .topnav-cta {
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-glass-border);
+    background: var(--color-glass);
+    backdrop-filter: blur(12px);
+    color: var(--color-text-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .topnav-cta:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    color: var(--color-text-primary);
+  }
+
+  .topnav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-2);
+  }
+
+  .topnav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--color-text-primary);
+  }
+
+  @media (max-width: 768px) {
+    .topnav-toggle {
+      display: flex;
+    }
+
+    .topnav-menu {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: rgba(2, 6, 23, 0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--color-glass-border);
+      padding: var(--space-4);
+      transform: translateY(-120%);
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-base);
+    }
+
+    .topnav-menu.open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .topnav-link,
+    .topnav-cta {
+      padding: var(--space-3) var(--space-2);
+      text-align: center;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('topnav');
+  const toggle = document.querySelector('.topnav-toggle');
+  const menu = document.getElementById('topnav-menu');
+
+  const onScroll = () => {
+    if (!nav) return;
+    if (window.scrollY > 12) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

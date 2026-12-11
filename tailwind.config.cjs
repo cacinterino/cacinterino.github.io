@@ -7,19 +7,21 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bg: '#fdfaf6',
-        surface: '#ffffff',
-        'surface-alt': '#f5efe7',
-        'text-primary': '#3a2e25',
-        'text-secondary': '#6b5b52',
-        'text-muted': '#a8988f',
-        primary: '#e07a5f',
-        'primary-hover': '#c46a4e',
-        'primary-glow': 'rgba(224, 122, 95, 0.15)',
-        accent: '#8a9a5b',
-        'accent-hover': '#7a8a4e',
-        border: '#e8dccf',
-        focus: '#e07a5f',
+        bg: '#020617',
+        surface: '#0f172a',
+        'surface-alt': '#111c33',
+        glass: 'rgba(15, 23, 42, 0.55)',
+        'glass-border': 'rgba(148, 163, 184, 0.14)',
+        'text-primary': '#f8fafc',
+        'text-secondary': '#94a3b8',
+        'text-muted': '#64748b',
+        primary: '#2563eb',
+        'primary-hover': '#1d4ed8',
+        'primary-glow': 'rgba(37, 99, 235, 0.35)',
+        accent: '#38bdf8',
+        'accent-hover': '#0ea5e9',
+        border: 'rgba(148, 163, 184, 0.14)',
+        focus: '#38bdf8',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
@@ -28,19 +30,20 @@ module.exports = {
       },
       borderRadius: {
         sm: '6px',
-        md: '8px',
-        lg: '12px',
+        md: '10px',
+        lg: '16px',
         full: '9999px',
       },
       boxShadow: {
-        sm: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
-        md: '0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -1px rgb(0 0 0 / 0.06)',
-        lg: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.05)',
-        glow: '0 0 20px rgba(224, 122, 95, 0.2)',
+        sm: '0 1px 2px 0 rgb(0 0 0 / 0.2)',
+        md: '0 8px 24px -8px rgb(0 0 0 / 0.5)',
+        lg: '0 20px 40px -12px rgb(0 0 0 / 0.6)',
+        glow: '0 0 32px rgba(37, 99, 235, 0.25)',
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.65s ease-out forwards',
         'wipe-in': 'wipeIn 0.65s ease-out forwards',
+        float: 'float 6s ease-in-out infinite',
       },
       keyframes: {
         fadeInUp: {
@@ -50,6 +53,10 @@ module.exports = {
         wipeIn: {
           '0%': { clipPath: 'inset(0 100% 0 0)' },
           '100%': { clipPath: 'inset(0 0 0 0)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-16px)' },
         },
       },
     },

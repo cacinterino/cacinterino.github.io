@@ -1,8 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HeroClient from '../components/sections/HeroClient.tsx';
+import AboutClient from '../components/sections/AboutClient.tsx';
+import ExperienceClient from '../components/sections/ExperienceClient.tsx';
+import ProjectsGrid from '../components/sections/ProjectsGrid.tsx';
+import SkillsClient from '../components/sections/SkillsClient.tsx';
+import ContactClient from '../components/sections/ContactClient.tsx';
 ---
 
-<Layout title="Carl Interino — Portfolio" description="Developer & designer building thoughtful digital experiences.">
-  <HeroClient />
+<Layout
+  title="Carl Interino — Full Stack Developer"
+  description="Full stack developer building real-time systems and booking platforms, based in Quezon City, Philippines."
+>
+  <HeroClient client:load />
+  <AboutClient client:load />
+  <ExperienceClient client:load />
+  <ProjectsGrid client:load />
+  <SkillsClient client:load />
+  <ContactClient client:load />
 </Layout>
