@@ -4,7 +4,7 @@ import { staggerContainer, staggerItem } from '../../lib/motion';
 
 export default function ExperienceClient() {
   return (
-    <section id="experience" className="reveal section">
+    <section id="experience" className="section">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

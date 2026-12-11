@@ -4,7 +4,7 @@ import { staggerContainer, staggerItem } from '../../lib/motion';
 
 export default function SkillsClient() {
   return (
-    <section id="skills" className="reveal section">
+    <section id="skills" className="section">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

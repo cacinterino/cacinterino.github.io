@@ -12,7 +12,7 @@ const STATS: { label: string; countTo?: number; suffix?: string; text?: string }
 
 export default function AboutClient() {
   return (
-    <section id="about" className="reveal section">
+    <section id="about" className="section">
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
           <div className="lg:col-span-3">

@@ -6,7 +6,7 @@ export default function ProjectsGrid() {
   const rest = PROJECTS.filter((p) => !p.featured);
 
   return (
-    <section id="work" className="reveal section">
+    <section id="work" className="section">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

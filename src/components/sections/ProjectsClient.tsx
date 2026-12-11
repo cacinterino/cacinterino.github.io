@@ -116,7 +116,7 @@ function Chip({ item }: { item: StackItem }) {
 
 export default function ProjectsClient() {
   return (
-    <section id="projects" className="reveal section min-h-[70vh]">
+    <section id="projects" className="section min-h-[70vh]">
       <div className="container">
         <div
           style={{
@@ -329,10 +329,12 @@ export default function ProjectsClient() {
             <motion.div
               key={project.title}
               id={project.slug}
-              style={{ rotate: -1 }}
+              initial={{ opacity: 0, y: 20, rotate: -1 }}
+              whileInView={{ opacity: 1, y: 0, rotate: -1 }}
+              viewport={{ once: true, amount: 0.3 }}
               whileHover={{ rotate: 0, y: -8 }}
               transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-              className="reveal relative rounded-xl border border-border bg-surface shadow-sm overflow-hidden flex flex-col scroll-mt-24"
+              className="relative rounded-xl border border-border bg-surface shadow-sm overflow-hidden flex flex-col scroll-mt-24"
             >
               <div className="h-40 bg-surface-alt flex items-center justify-center text-text-muted text-sm">
                 [{project.title}]
